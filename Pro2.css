@@ -1,0 +1,129 @@
+/* Reset and fonts */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Roboto Mono', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(120deg, #f7e7ff, #d4f0f0); /* pastel K-drama feel */
+  overflow: hidden;
+}
+
+/* Container */
+.container {
+  text-align: center;
+  background-color: #ffffffcc;
+  padding: 40px 30px;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1), 0 0 20px rgba(255, 182, 193, 0.2);
+  width: 400px;
+}
+
+/* Heading */
+h1 {
+  font-family: 'Montserrat', sans-serif;
+  margin-bottom: 25px;
+  font-size: 2em;
+  color: #b084cc;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+}
+
+/* Stopwatch */
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f8f0ff;
+  padding: 25px 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05), 0 0 20px rgba(255, 182, 193, 0.2);
+}
+
+/* Display */
+#display {
+  font-size: 2.8em;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  color: #8e44ad;
+  text-shadow: 0 0 10px rgba(255,255,255,0.5);
+  transition: all 0.3s ease;
+}
+
+.blink {
+  animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Buttons */
+.buttons button {
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 1em;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease, transform 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1), 0 0 15px rgba(255, 182, 193, 0.2);
+  font-weight: bold;
+}
+
+.buttons button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15), 0 0 25px rgba(255, 182, 193, 0.4);
+}
+
+#startPause {
+  background-color: #81ecec;
+  color: #2d3436;
+}
+
+#startPause.paused {
+  background-color: #ffeaa7;
+  color: #2d3436;
+}
+
+#lap {
+  background-color: #fab1a0;
+  color: #2d3436;
+}
+
+#reset {
+  background-color: #fd79a8;
+  color: #fff;
+}
+
+/* Lap list */
+#laps {
+  list-style: none;
+  margin-top: 15px;
+  width: 100%;
+  max-height: 180px;
+  overflow-y: auto;
+  text-align: left;
+  padding-right: 5px;
+}
+
+#laps li {
+  background-color: #f0e5ffcc;
+  margin: 5px 0;
+  padding: 5px 10px;
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateX(-20px);
+  animation: slideIn 0.4s forwards;
+  color: #6c5ce7;
+  font-weight: 500;
+}
+
+@keyframes slideIn {
+  to { opacity: 1; transform: translateX(0); }
+}
